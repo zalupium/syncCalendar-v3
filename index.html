@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncCalendar - Синхронизация с Яндекс Календарем</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="logo">📅</div>
+                <span>SyncCalendar</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-primary" id="navAuthBtn">
+                    Подключить календарь
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Ваш календарь.
+                    <span class="gradient-text">В идеальной синхронизации.</span>
+                </h1>
+                <p class="hero-description">
+                    Бесплатная синхронизация с Яндекс Календарем. Все ваши события в одном месте, 
+                    всегда актуальные и доступные на любом устройстве.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-hero-primary" id="mainAuthBtn">
+                        <span class="btn-icon">Я</span>
+                        Начать с Яндекс Календарем
+                    </button>
+                    <button class="btn-hero-secondary" onclick="scrollToFeatures()">
+                        Узнать больше
+                    </button>
+                    <button class="btn-calendar" id="calendarBtn" style="display: none;">
+                        <span class="calendar-icon">📊</span>
+                        Мой Календарь
+                    </button>
+                </div>
+                <div class="hero-features">
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <span>Полностью бесплатно</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <span>Мгновенная синхронизация</span>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <span>Безопасно и приватно</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="calendar-showcase">
+                    <div class="calendar-window">
+                        <div class="window-header">
+                            <div class="window-controls">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="window-title" id="currentPreviewMonth">Сентябрь 2024</div>
+                            <div class="window-badge">Бесплатно</div>
+                        </div>
+                        <div class="calendar-content">
+                            <div class="week-days">
+                                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
+                                <span>Пт</span><span>Сб</span><span>Вс</span>
+                            </div>
+                            <div class="calendar-days" id="previewCalendarDays">
+                                <!-- Days will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-background">
+            <div class="gradient-circle"></div>
+            <div class="gradient-circle"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Всё, что нужно для идеального планирования</h2>
+                <p>Простой и мощный инструмент для управления вашим временем</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="card-icon">🔄</div>
+                    <h3>Автоматическая синхронизация</h3>
+                    <p>Все изменения мгновенно синхронизируются между вашими устройствами и Яндекс Календарем</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-icon">🔒</div>
+                    <h3>Безопасность данных</h3>
+                    <p>Используем официальный Яндекс OAuth. Ваши данные защищены и никогда не передаются третьим лицам</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-icon">📱</div>
+                    <h3>Все устройства</h3>
+                    <p>Работайте на компьютере, телефоне или планшете. Адаптивный интерфейс для любого экрана</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Высокая скорость</h3>
+                    <p>Оптимизированная работа даже с тысячами событий. Быстрая загрузка и плавная анимация</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Простой интерфейс</h3>
+                    <p>Интуитивно понятный дизайн без лишних элементов. Сосредоточьтесь на ваших событиях</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="card-icon">💫</div>
+                    <h3>Бесплатно навсегда</h3>
+                    <p>Никаких скрытых платежей или ограничений. Все функции доступны бесплатно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Просто. Быстро. Эффективно.</h2>
+                <p>Всего три шага до идеально синхронизированного календаря</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Войдите через Яндекс</h3>
+                        <p>Безопасная авторизация через официальный Яндекс OAuth</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Выберите календари</h3>
+                        <p>Укажите, какие календари хотите синхронизировать</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Наслаждайтесь</h3>
+                        <p>Все события автоматически синхронизируются в реальном времени</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Готовы начать?</h2>
+                <p>Присоединяйтесь к пользователям, которые уже синхронизируют свои календари</p>
+                <button class="btn-cta" id="ctaAuthBtn">
+                    <span class="btn-icon">Я</span>
+                    Подключить Яндекс Календарь
+                </button>
+                <div class="cta-features">
+                    <span>✓ Бесплатно навсегда</span>
+                    <span>✓ Без ограничений</span>
+                    <span>✓ Без рекламы</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">📅</div>
+                    <span>SyncCalendar</span>
+                </div>
+                <p>Бесплатная синхронизация с Яндекс Календарем</p>
+                <div class="footer-links">
+                    <a href="#features">Возможности</a>
+                    <a href="#" onclick="showSupport()">Контакты</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SyncCalendar. Сделано с ♥ для всех.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="auth.closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

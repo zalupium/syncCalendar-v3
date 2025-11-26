@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Календарь - SyncCalendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calendar-app">
+        <!-- Header -->
+        <header class="calendar-header">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <div class="logo">📅</div>
+                    <span>SyncCalendar</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-home" onclick="goToHomePage()">
+                        <span class="btn-icon">🏠</span>
+                        Главная
+                    </button>
+                    <button class="btn-create-main" onclick="calendar.showEventModal()">
+                        <span class="btn-icon">+</span>
+                        Новое событие
+                    </button>
+                    <button class="btn-account" onclick="auth.showAccountMenu()">
+                        <div class="user-avatar-sm" id="headerUserAvatar">👤</div>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="calendar-main">
+            <div class="calendar-layout">
+                <!-- Side Panel -->
+                <aside class="side-panel">
+                    <div class="panel-section">
+                        <div class="user-card">
+                            <div class="user-avatar" id="userAvatar">👤</div>
+                            <div class="user-info">
+                                <div class="user-name" id="sidebarUserName">Демо-режим</div>
+                                <div class="user-email" id="userEmail">demo@example.com</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <div class="quick-actions">
+                            <button class="quick-btn primary" onclick="calendar.showEventModal()">
+                                <span class="btn-icon">+</span>
+                                Создать
+                            </button>
+                            <button class="quick-btn" onclick="calendar.syncWithYandex()">
+                                <span class="btn-icon">🔄</span>
+                                Синхронизировать
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3 class="panel-title">Календари</h3>
+                        <div class="calendar-list" id="calendarList">
+                            <div class="calendar-item">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    <span class="calendar-color" style="background: #4285f4"></span>
+                                    <span class="calendar-name">Основной</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h3 class="panel-title">Ближайшие события</h3>
+                        <div class="upcoming-list" id="upcomingEvents">
+                            <div class="no-events">Нет предстоящих событий</div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section footer-actions">
+                        <button class="footer-home-btn" onclick="goToHomePage()">
+                            <span class="btn-icon">🏠</span>
+                            Вернуться на главную
+                        </button>
+                        <div class="demo-indicator" id="demoIndicator">
+                            🚀 Демо-режим
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Calendar Content -->
+                <div class="calendar-content">
+                    <!-- Calendar Header -->
+                    <div class="calendar-header-main">
+                        <div class="date-navigation">
+                            <button class="nav-btn" onclick="calendar.previousPeriod()">
+                                ‹
+                            </button>
+                            <button class="nav-btn today-btn" onclick="calendar.goToToday()">
+                                Сегодня
+                            </button>
+                            <button class="nav-btn" onclick="calendar.nextPeriod()">
+                                ›
+                            </button>
+                            <h1 class="current-date" id="currentPeriod">Загрузка...</h1>
+                        </div>
+
+                        <div class="view-controls">
+                            <div class="view-tabs">
+                                <button class="view-tab active" onclick="calendar.switchView('month')">
+                                    Месяц
+                                </button>
+                                <button class="view-tab" onclick="calendar.switchView('week')">
+                                    Неделя
+                                </button>
+                                <button class="view-tab" onclick="calendar.switchView('day')">
+                                    День
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-actions">
+                            <button class="action-btn" onclick="calendar.searchToggle()">
+                                <span class="action-icon">🔍</span>
+                            </button>
+                            <button class="action-btn" onclick="calendar.syncWithYandex()">
+                                <span class="action-icon">🔄</span>
+                            </button>
+                            <button class="action-btn" onclick="auth.showAccountMenu()">
+                                <span class="action-icon">⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="search-container" id="searchContainer" style="display: none;">
+                        <input type="text" id="searchInput" placeholder="Поиск событий..." 
+                               oninput="calendar.searchEvents(this.value)">
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="calendar-views">
+                        <!-- Month View -->
+                        <div class="calendar-view month-view active" id="monthView">
+                            <div class="month-header">
+                                <div class="week-days">
+                                    <div class="week-day">ПН</div>
+                                    <div class="week-day">ВТ</div>
+                                    <div class="week-day">СР</div>
+                                    <div class="week-day">ЧТ</div>
+                                    <div class="week-day">ПТ</div>
+                                    <div class="week-day">СБ</div>
+                                    <div class="week-day">ВС</div>
+                                </div>
+                            </div>
+                            <div class="month-grid" id="monthGrid">
+                                <!-- Days will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Week View -->
+                        <div class="calendar-view week-view" id="weekView">
+                            <div class="week-container" id="weekContainer">
+                                <!-- Week view will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Day View -->
+                        <div class="calendar-view day-view" id="dayView">
+                            <div class="day-container" id="dayContainer">
+                                <!-- Day view will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Новое событие</h3>
+                <button class="close-btn" onclick="calendar.closeEventModal()">×</button>
+            </div>
+            
+            <form class="event-form" id="eventForm">
+                <input type="hidden" id="eventId">
+                
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="eventTitle">Название события *</label>
+                        <input type="text" id="eventTitle" required placeholder="Введите название события">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDescription">Описание</label>
+                        <textarea id="eventDescription" rows="2" placeholder="Добавьте описание (необязательно)"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventStart">Начало *</label>
+                            <input type="datetime-local" id="eventStart" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventEnd">Конец *</label>
+                            <input type="datetime-local" id="eventEnd" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventCalendar">Календарь *</label>
+                            <select id="eventCalendar" required>
+                                <option value="primary">Основной</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Цвет *</label>
+                            <div class="color-picker">
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="#4285f4" checked>
+                                    <span class="color-dot" style="background: #4285f4"></span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="#34a853">
+                                    <span class="color-dot" style="background: #34a853"></span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="#fbbc04">
+                                    <span class="color-dot" style="background: #fbbc04"></span>
+                                </label>
+                                <label class="color-option">
+                                    <input type="radio" name="color" value="#ea4335">
+                                    <span class="color-dot" style="background: #ea4335"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="calendar.closeEventModal()">
+                        Отмена
+                    </button>
+                    <div class="action-group">
+                        <button type="button" class="btn-danger" id="deleteEventBtn" 
+                                onclick="calendar.deleteEvent()" style="display: none;">
+                            Удалить
+                        </button>
+                        <button type="button" class="btn-primary" onclick="calendar.handleSaveEvent()">
+                            Сохранить
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div id="eventDetailsModal" class="modal">
+        <!-- Content will be populated by JavaScript -->
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Загрузка...</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="calendar.js"></script>
+    
+    <script>
+        function goToHomePage() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📅 Calendar page loaded');
+        });
+    </script>
+</body>
+</html>
